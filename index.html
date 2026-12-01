@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLATE · Release desk for AI film & music studios</title>
+<meta name="description" content="Type what you made. Get YouTube titles, a description, hashtags, thumbnail text and a pinned comment, ready to paste.">
+<meta property="og:title" content="SLATE · Release desk for AI film & music studios">
+<meta property="og:description" content="Type what you made. Get the whole YouTube release kit in seconds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff5a1f'/%3E%3Cpath d='M6 12h20v14H6z' fill='%230e0d0b'/%3E%3Cpath d='M6 6l5 5M13 6l5 5M20 6l5 5' stroke='%230e0d0b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><span class="clap" aria-hidden="true"></span><b>SLATE</b><i>release desk</i></div>
+  <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">ready</span></div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">for AI film &amp; music studios</p>
+    <h1>You made the thing.<br><em>Now name it.</em></h1>
+    <p class="lede">Describe your song or film in a sentence. Slate writes the YouTube titles, description, hashtags, thumbnail text and pinned comment. Paste, publish, move on.</p>
+  </section>
+
+  <div class="grid">
+    <form id="form" class="slate" autocomplete="off">
+      <div class="stripes" aria-hidden="true"></div>
+      <div class="row2">
+        <label class="f"><span>PROD.</span>
+          <input id="studio" placeholder="Studio name (optional)" maxlength="60"></label>
+        <label class="f"><span>FORMAT</span>
+          <select id="kind">
+            <option>Original song</option>
+            <option>AI short film</option>
+            <option>Music video</option>
+            <option>Lyric video</option>
+            <option>Film trailer</option>
+            <option>Behind the scenes</option>
+          </select></label>
+      </div>
+      <label class="f big"><span>WHAT IS IT ABOUT</span>
+        <textarea id="topic" rows="4" maxlength="500" placeholder="e.g. A lo-fi Telugu love song about missing the last metro in Hyderabad, rain on the window, made with Suno and Runway"></textarea>
+        <small id="count">0 / 500</small></label>
+      <div class="f"><span>VIBE <em>pick up to 3</em></span>
+        <div class="chips" id="vibes"></div></div>
+      <div class="row2">
+        <label class="f"><span>AUDIENCE</span>
+          <select id="aud">
+            <option>General viewers</option>
+            <option>Music lovers</option>
+            <option>Film &amp; sci-fi fans</option>
+            <option>Other creators</option>
+            <option>Gen Z, short attention</option>
+          </select></label>
+        <label class="f"><span>LANGUAGE</span>
+          <select id="lang">
+            <option>English</option>
+            <option>Hinglish</option>
+            <option>Telugu (romanized)</option>
+            <option>Hindi (romanized)</option>
+          </select></label>
+      </div>
+      <div class="actions">
+        <button class="go" id="go" type="submit"><span class="lbl">Action</span><span class="sub">⌘/Ctrl + Enter</span></button>
+        <button class="ghost" id="surprise" type="button">Surprise me</button>
+      </div>
+      <p class="fine">AI writes with a free public model (about one kit per 45 seconds per visitor). If it is busy, Slate uses its built-in writer so you always get a kit.</p>
+      <details class="adv"><summary>Faster: use your own free Groq key</summary>
+        <input id="key" type="password" placeholder="gsk_… (stored only in this browser)" autocomplete="off" spellcheck="false"></details>
+    </form>
+
+    <section class="out" id="out" aria-live="polite">
+      <div class="empty" id="empty">
+        <div class="board"><div class="bar"></div><p>Scene — <b>1</b> &nbsp; Take — <b>1</b></p><p class="dim">Waiting for your idea.</p></div>
+      </div>
+      <div id="kit" hidden></div>
+    </section>
+  </div>
+
+  <section class="hist" id="histWrap" hidden>
+    <h2>Previous takes <button class="link" id="clear">clear</button></h2>
+    <div id="hist" class="histlist"></div>
+  </section>
+</main>
+
+<footer>Built for The Moon Devs studio challenge · single-page, no sign-up, nothing leaves your browser except the prompt · <a href="https://github.com/rxp017/slate-release-desk">source</a></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
