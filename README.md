@@ -7,7 +7,7 @@
 - 8 hashtags, 4 thumbnail text options, and a pinned comment
 - copy buttons on everything, "copy everything", download as `.txt`, and a history of past takes
 
-**Live:** https://rxp017.github.io/slate-release-desk/
+**Live:** https://slate-release-desk.vercel.app/
 
 ## How it works
 
